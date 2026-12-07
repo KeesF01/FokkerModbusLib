@@ -18,6 +18,7 @@ target_include_directories(FokkerModbusLib
     INTERFACE
         ${CMAKE_CURRENT_SOURCE_DIR}/general
         ${CMAKE_CURRENT_SOURCE_DIR}/client
+        ${CMAKE_CURRENT_SOURCE_DIR}/server
 )
 
 target_link_libraries(FokkerModbusLib

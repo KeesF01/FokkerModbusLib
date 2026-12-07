@@ -11,6 +11,16 @@ struct TCPFramer {
     static constexpr uint16_t MAX_PDU_SIZE         = 260;
     static constexpr uint16_t MODBUS_PROTOCOL_ID   = 0x0000;
 
+    // Header fields, used by the server to read the incoming request
+    static inline uint8_t GetAddress(const uint8_t* buffer)
+    {
+        return buffer[6]; // Unit ID
+    }
+    static inline uint16_t GetTransactionId(const uint8_t* buffer)
+    {
+        return static_cast<uint16_t>((buffer[0] << 8) | buffer[1]);
+    }
+
     // Build frame
     static inline bool BuildAduFrame(uint8_t* buffer, const uint16_t pduSize, const uint16_t transactionId, const uint8_t unitId)
     {

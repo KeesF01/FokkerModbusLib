@@ -24,6 +24,16 @@ struct RTUFramer {
         return crc;
     }
 
+    // Header fields, used by the server to read the incoming request
+    static inline uint8_t GetAddress(const uint8_t* buffer)
+    {
+        return buffer[0];
+    }
+    static inline uint16_t GetTransactionId(const uint8_t*)
+    {
+        return 0; // RTU has no transaction ID
+    }
+
     // Build frame
     static inline bool BuildAduFrame(uint8_t* buffer, const uint16_t pduSize, const uint16_t, const uint8_t targetAddress)
     {
